@@ -1,0 +1,4 @@
+config:
+  hcloud:token:
+    secure: AAABAAvIzAa5OiKlDQH1T1Oo+QkSqxrv0WbL+xToPPz0pAAScb5TL6e2nyqnt/3W+ogTar+D1lcaF6rwJiJmjohyWjpTabno1cD9LkkQ5w4+hzz/bK8tMY8ENO4LqIHf
+  mercato-infra:location: fsn1

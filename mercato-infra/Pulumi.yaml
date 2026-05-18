@@ -1,0 +1,10 @@
+name: mercato-infra
+description: Open Mercato SaaS infrastructure on Hetzner Cloud (Helsinki CX42)
+runtime:
+  name: nodejs
+  options:
+    packagemanager: npm
+config:
+  pulumi:tags:
+    value:
+      pulumi:template: typescript
