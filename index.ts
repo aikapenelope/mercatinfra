@@ -98,6 +98,13 @@ runcmd:
   # Create mercato user for running the app
   - useradd -m -s /bin/bash -G docker mercato
 
+  # Install Coolify (self-hosted PaaS with Traefik, git-push deploys)
+  # Access at http://<server-ip>:8000 after installation
+  - curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
+
+  # Open Coolify UI port in UFW
+  - ufw allow 8000/tcp
+
   # Setup daily PostgreSQL backup cron
   - |
     cat > /etc/cron.d/mercato-backup << 'EOF'
@@ -168,6 +175,13 @@ const firewall = new hcloud.Firewall("mercato-firewall", {
         },
         {
             direction: "in",
+            protocol: "tcp",
+            port: "8000",
+            sourceIps: sshAllowedIps,
+            description: "Coolify UI (restricted)",
+        },
+        {
+            direction: "in",
             protocol: "icmp",
             sourceIps: ["0.0.0.0/0", "::/0"],
             description: "ICMP (ping)",
@@ -192,5 +206,6 @@ export const serverStatus = server.status;
 export const serverPrivateIp = "10.10.1.10";
 export const sshPrivateKey = pulumi.secret(sshKeypair.privateKeyOpenssh);
 export const sshCommand = pulumi.interpolate`ssh -i <key-file> root@${server.ipv4Address}`;
+export const coolifyUrl = pulumi.interpolate`http://${server.ipv4Address}:8000`;
 export const appUrl = pulumi.interpolate`https://${server.ipv4Address}`;
 export const networkId = network.id;
